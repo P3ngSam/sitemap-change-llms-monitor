@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Sitemap, robots.txt & llms.txt Change Monitor Output",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "dataset": {
+      "type": "string",
+      "title": "Site Diffs / URLs Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

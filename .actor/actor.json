@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "sitemap-change-llms-monitor",
+  "title": "Sitemap, robots.txt & llms.txt Change Monitor (Delta + Webhook)",
+  "description": "Track added, removed, and modified URLs across XML/gzip sitemaps, robots.txt, and llms.txt/llms-full.txt with persistent KV diffing, smart HTML fallback when sitemaps are missing, and webhooks for n8n/Make/Clay/MCP.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

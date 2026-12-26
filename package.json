@@ -1,0 +1,18 @@
+{
+  "name": "sitemap-change-llms-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sitemap, sitemap-index (.xml.gz), robots.txt & llms.txt change monitor with persistent KV diffing, HTML fallback, and webhooks for n8n, Make, Clay & AI agents.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/run_tests.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,116 @@
+{
+  "title": "Sitemap, robots.txt & llms.txt Change Monitor Input",
+  "description": "Monitor websites for added/removed/modified URLs, robots.txt changes, and llms.txt updates. Automatically discovers sitemaps via robots.txt, handles .xml.gz & sitemap indexes, and falls back to homepage links when sitemaps are missing.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sites": {
+      "title": "Website URLs to Monitor",
+      "type": "array",
+      "description": "List of website origins or URLs (e.g. 'https://linear.app', 'https://localstatement.p3ngsam.com'). Duplicates are ignored.",
+      "editor": "stringList",
+      "prefill": [
+        "https://localstatement.p3ngsam.com",
+        "https://linear.app"
+      ]
+    },
+    "outputMode": {
+      "title": "Output Mode",
+      "type": "string",
+      "description": "Choose 'site-diff' (one summary row per site with diff arrays), 'changed-urls' (one row per added/removed/modified URL), or 'all-urls' (full flattened URL inventory).",
+      "editor": "select",
+      "enum": ["site-diff", "changed-urls", "all-urls"],
+      "default": "site-diff"
+    },
+    "onlyEmitChanges": {
+      "title": "Only Push Rows When Changes Exist",
+      "type": "boolean",
+      "description": "In 'site-diff' mode, skip pushing unchanged sites to keep scheduled datasets clean.",
+      "default": false
+    },
+    "checkLlmsTxt": {
+      "title": "Track /llms.txt and /llms-full.txt Changes",
+      "type": "boolean",
+      "description": "Checks SHA-256 hashes of /llms.txt and /llms-full.txt alongside /robots.txt to catch AI-SEO updates.",
+      "default": true
+    },
+    "allowHtmlFallback": {
+      "title": "Fallback to Homepage Links If No Sitemap Found",
+      "type": "boolean",
+      "description": "Prevents empty failures on sites without sitemap.xml by extracting same-origin homepage links instead.",
+      "default": true
+    },
+    "stateStoreName": {
+      "title": "Persistent State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store preserving previous snapshots between scheduled runs.",
+      "editor": "textfield",
+      "default": "sitemap-change-monitor-state"
+    },
+    "includePattern": {
+      "title": "URL Include Regex (Optional)",
+      "type": "string",
+      "description": "Optional case-insensitive regex to track only matching URLs (e.g. '/pricing|/blog|/docs').",
+      "editor": "textfield"
+    },
+    "excludePattern": {
+      "title": "URL Exclude Regex (Optional)",
+      "type": "string",
+      "description": "Optional case-insensitive regex to ignore matching URLs (e.g. '/tag/|/page/').",
+      "editor": "textfield"
+    },
+    "maxSitemapsPerSite": {
+      "title": "Max Sitemap Files per Site",
+      "type": "integer",
+      "description": "Maximum number of sitemap XML/index files fetched per website.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25
+    },
+    "maxUrlsPerSite": {
+      "title": "Max URLs Tracked per Site",
+      "type": "integer",
+      "description": "Maximum unique URLs stored and diffed per website.",
+      "minimum": 10,
+      "maximum": 25000,
+      "default": 5000
+    },
+    "maxDiffUrlsInSummary": {
+      "title": "Max Diff URLs Included in Site Summary",
+      "type": "integer",
+      "description": "Cap on addedUrls/removedUrls/modifiedUrls arrays inside each site-diff summary row.",
+      "minimum": 10,
+      "maximum": 1000,
+      "default": 100
+    },
+    "requestTimeoutSecs": {
+      "title": "HTTP Timeout (seconds)",
+      "type": "integer",
+      "description": "Per-request timeout in seconds.",
+      "minimum": 3,
+      "maximum": 45,
+      "default": 15
+    },
+    "concurrency": {
+      "title": "Site Concurrency",
+      "type": "integer",
+      "description": "Number of websites checked in parallel.",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 3
+    },
+    "webhookUrl": {
+      "title": "Optional Change Alert Webhook URL",
+      "type": "string",
+      "description": "POSTs JSON payload to n8n, Make, Clay, or Zapier only when actual changes are detected.",
+      "editor": "textfield"
+    },
+    "dryRun": {
+      "title": "Dry Run (Do Not Overwrite Saved Snapshot)",
+      "type": "boolean",
+      "description": "Inspect changes against the last saved snapshot without updating stored state.",
+      "default": false
+    }
+  },
+  "required": ["sites"]
+}

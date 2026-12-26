@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Sitemap & llms.txt Diff Overview",
+      "transformation": {
+        "fields": [
+          "site",
+          "source",
+          "totalUrls",
+          "isFirstRun",
+          "hasChanges",
+          "addedCount",
+          "removedCount",
+          "modifiedCount",
+          "robotsChanged",
+          "llmsChanged",
+          "checkedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "site": { "label": "Site", "format": "link" },
+          "source": { "label": "Source", "format": "text" },
+          "totalUrls": { "label": "URLs", "format": "number" },
+          "isFirstRun": { "label": "Baseline?", "format": "boolean" },
+          "hasChanges": { "label": "Changed?", "format": "boolean" },
+          "addedCount": { "label": "Added", "format": "number" },
+          "removedCount": { "label": "Removed", "format": "number" },
+          "modifiedCount": { "label": "Modified", "format": "number" },
+          "robotsChanged": { "label": "robots.txt Δ", "format": "boolean" },
+          "llmsChanged": { "label": "llms.txt Δ", "format": "boolean" },
+          "checkedAt": { "label": "Checked", "format": "date" }
+        }
+      }
+    }
+  }
+}

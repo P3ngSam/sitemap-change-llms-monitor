@@ -1,0 +1,6 @@
+node_modules/
+storage/
+storage_test/
+.env
+*.log
+*.zip
